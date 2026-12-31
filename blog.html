@@ -33,37 +33,6 @@ h1, h2, h3 {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* NAV */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  gap: 2.5rem;
-  padding: 1.25rem 2rem;
-  background-color: rgba(17,17,17,0.92);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid #2a2a2a;
-}
-
-.navbar a {
-  color: var(--muted);
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  padding-bottom: 4px;
-  border-bottom: 2px solid transparent;
-  transition: color 0.3s ease, border-color 0.3s ease;
-}
-
-.navbar a:hover,
-.navbar a.active {
-  color: var(--text);
-  border-bottom: 2px solid var(--accent);
-}
 
 /* HERO */
 .hero {
@@ -252,13 +221,7 @@ a:hover { text-decoration: underline; }
 </head>
 <body>
 
-<nav class="navbar">
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="projects.html">Projects</a>
-  <a href="projects.html#experience">Experience</a>
-  <a href="blog.html" class="active">Blog</a>
-</nav>
+
 
 <section class="hero" data-aos="fade-up">
   <div class="eyebrow">INSIGHTS</div>
