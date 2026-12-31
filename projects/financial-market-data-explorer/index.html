@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Financial Market Data Explorer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #111111;
+    --card: #202020;
+    --text: #ffffff;
+    --muted: #b5b5b5;
+    --accent: #2b6cb0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 25px;
+}
+
+nav {
+    margin-bottom: 65px;
+}
+
+nav a, .links a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.hero {
+    margin-bottom: 65px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1, h2, h3 {
+    font-family: 'EB Garamond', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 720px;
+    font-size: 1.1rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tags span {
+    border: 1px solid #444;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 75px;
+}
+
+.metric, .panel {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.metric strong {
+    display: block;
+    font-size: 1.8rem;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+section {
+    margin-bottom: 75px;
+}
+
+.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    margin: 25px 0;
+    background: #fff;
+}
+
+.finding {
+    border-left: 2px solid var(--accent);
+    padding: 5px 0 5px 20px;
+    margin: 25px 0;
+}
+
+.finding h3 {
+    font-size: 1.4rem;
+}
+
+ul {
+    color: var(--muted);
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+footer {
+    border-top: 1px solid #333;
+    padding-top: 25px;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+    <a href="../../../projects.html">← Back to Projects</a>
+</nav>
+
+<header class="hero">
+    <div class="eyebrow">Financial Analysis · Python</div>
+    <h1>Financial Market<br>Data Explorer</h1>
+
+    <p>
+        Exploring five years of historical market data to compare
+        the performance, returns and volatility of the S&P 500
+        and Nasdaq-100.
+    </p>
+
+    <div class="tags">
+        <span>Python</span>
+        <span>Pandas</span>
+        <span>Matplotlib</span>
+        <span>yfinance</span>
+    </div>
+</header>
+
+<div class="metrics">
+    <div class="metric">
+        <span>S&P 500 growth</span>
+        <strong>80.54%</strong>
+    </div>
+    <div class="metric">
+        <span>Nasdaq-100 growth</span>
+        <strong>136.83%</strong>
+    </div>
+    <div class="metric">
+        <span>S&P 500 volatility</span>
+        <strong>21.34%</strong>
+    </div>
+    <div class="metric">
+        <span>Nasdaq-100 volatility</span>
+        <strong>26.05%</strong>
+    </div>
+</div>
+
+<section>
+    <div class="eyebrow">01 / Overview</div>
+    <h2>Project Overview</h2>
+    <p>
+        This project uses historical financial data to investigate
+        how two major US stock market indices performed between
+        2 January 2020 and 31 December 2024.
+    </p>
+    <p>
+        Using Python, I collected and processed market data,
+        calculated daily returns and volatility, and created
+        visualisations to identify patterns and compare performance.
+    </p>
+</section>
+
+<section>
+    <div class="eyebrow">02 / Performance</div>
+    <h2>Comparing Market Performance</h2>
+    <p>
+        Both indices recorded positive price growth over the period.
+        The Nasdaq-100 achieved stronger growth than the S&P 500.
+    </p>
+
+    <img class="chart"
+         src="images/performance.png"
+         alt="Normalised S&P 500 and Nasdaq-100 performance chart">
+
+    <div class="finding">
+        <h3>Key finding</h3>
+        <p>
+            The Nasdaq-100 grew by 136.83%, compared with 80.54%
+            for the S&P 500, an advantage of approximately
+            56.29 percentage points.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="eyebrow">03 / Risk Analysis</div>
+    <h2>Understanding Volatility</h2>
+    <p>
+        Volatility measures the variability of returns.
+        I calculated both daily and annualised volatility
+        to compare fluctuations across the two indices.
+    </p>
+
+    <img class="chart"
+         src="images/volatility.png"
+         alt="Annualised volatility comparison chart">
+
+    <div class="finding">
+        <h3>Key finding</h3>
+        <p>
+            Nasdaq-100 annualised volatility was 26.05%,
+            compared with 21.34% for the S&P 500.
+            This represents approximately 22.08% higher
+            volatility relative to the S&P 500.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="eyebrow">04 / Market Events</div>
+    <h2>Extreme Trading Periods</h2>
+
+    <div class="panel">
+        <h3>Best trading day</h3>
+        <p>24 March 2020 · +9.38%</p>
+
+        <h3>Worst trading day</h3>
+        <p>16 March 2020 · -11.98%</p>
+
+        <h3>Best monthly average</h3>
+        <p>April 2020 · +0.60% average daily return</p>
+
+        <h3>Worst monthly average</h3>
+        <p>September 2022 · -0.46% average daily return</p>
+    </div>
+</section>
+
+<section>
+    <div class="eyebrow">05 / Conclusion</div>
+    <h2>Key Findings</h2>
+
+    <p>
+        The Nasdaq-100 delivered stronger historical price growth
+        than the S&P 500 between 2020 and 2024, but also experienced
+        greater volatility.
+    </p>
+
+    <p>
+        The comparison illustrates the relationship between
+        historical performance and fluctuations in returns
+        across the two indices. Volatility alone, however,
+        does not capture every aspect of investment risk.
+    </p>
+</section>
+
+<section>
+    <div class="eyebrow">06 / Methodology</div>
+    <h2>Tools and Calculations</h2>
+
+    <ul>
+        <li>Python for data processing and analysis.</li>
+        <li>Pandas for data manipulation and calculations.</li>
+        <li>yfinance for historical market data.</li>
+        <li>Matplotlib for data visualisation.</li>
+        <li>Daily returns calculated using percentage change.</li>
+        <li>Annualised volatility calculated using daily standard deviation multiplied by the square root of 252.</li>
+        <li>Normalised prices used to compare growth from a common starting value of 100.</li>
+    </ul>
+</section>
+
+<section>
+    <div class="eyebrow">07 / Limitations</div>
+    <h2>Limitations</h2>
+
+    <ul>
+        <li>The analysis covers only January 2020 to December 2024.</li>
+        <li>Growth calculations use closing prices and exclude dividends.</li>
+        <li>Annualised volatility uses the conventional 252-trading-day assumption.</li>
+        <li>The analysis does not examine individual constituent companies.</li>
+        <li>Historical performance cannot predict future returns.</li>
+    </ul>
+</section>
+
+<section>
+    <div class="eyebrow">08 / Source Code</div>
+    <h2>Explore the Code</h2>
+    <p>
+        The project notebook contains the Python code,
+        calculations and analysis behind these results.
+    </p>
+
+    <div class="links">
+        <a href="financial_market_explorer.ipynb">View Jupyter Notebook →</a>
+        <a href="README.md">Read Documentation →</a>
+    </div>
+</section>
+
+<footer>
+    Financial Market Data Explorer · 2020–2024
+</footer>
+
+</div>
+</body>
+</html>
